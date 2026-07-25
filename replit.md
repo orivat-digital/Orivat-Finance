@@ -1,10 +1,11 @@
-# [Project name]
+# Orivat Finance
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Orivat Finance is an editorial landing experience for an autonomous treasury operating system that helps internet-native organizations govern, grow, and deploy capital through policy-driven AI agents.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/orivat-finance run dev` — run the Orivat Finance web experience
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -22,23 +23,28 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/orivat-finance/src/App.tsx` — page composition and client-side interactions
+- `artifacts/orivat-finance/src/index.css` — Orivat visual system, responsive rules, and motion
+- `artifacts/orivat-finance/public/` — static public assets
+- `README.md` — product overview and local run instructions
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The Orivat Finance experience is presentation-first and intentionally has no database dependency.
+- The frontend uses local state for waitlist validation, mobile navigation, agent accordions, and access-request feedback.
+- The visual language extends the live Orivat identity with botanical green, parchment, coral signal colors, grid textures, and editorial typography.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The site presents Orivat's treasury operating layer, multi-agent governance model, supported networks, execution stack, access tiers, and early-access waitlist.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+Keep Orivat work professional, premium, responsive, and aligned with the existing `orivat.digital` product language.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The web artifact workflow supplies `PORT` and `BASE_PATH`; use the managed workflow or provide both values when running a production build manually.
 
 ## Pointers
 

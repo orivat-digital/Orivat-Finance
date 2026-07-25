@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Orivat Finance"
+version = "1.0.0"
+id = "artifacts/orivat-finance"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25141
+
+[services.development]
+run = "pnpm --filter @workspace/orivat-finance run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/orivat-finance", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/orivat-finance/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25141"
+BASE_PATH = "/"
